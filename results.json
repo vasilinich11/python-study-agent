@@ -1,0 +1,644 @@
+{
+  "run_id": "exam-f73179db6e10",
+  "provider": "Yandex AI Studio",
+  "model": "yandexgpt/rc",
+  "routing_accuracy": 1.0,
+  "all_checks_passed": true,
+  "traces_verified": [
+    {
+      "case_id": "theory",
+      "trace_id": "fd1606438d8e43155d650510d93e7b9d",
+      "observations": 4,
+      "verified": true
+    },
+    {
+      "case_id": "exercise",
+      "trace_id": "3b60718a25aa2f98ad58cc8778343cea",
+      "observations": 4,
+      "verified": true
+    },
+    {
+      "case_id": "plan",
+      "trace_id": "cfa52b4d35f68cbd084fe5da703a0af1",
+      "observations": 4,
+      "verified": true
+    },
+    {
+      "case_id": "two_tools",
+      "trace_id": "56bc3ad5299c9cf9853acc67436a4753",
+      "observations": 5,
+      "verified": true
+    },
+    {
+      "case_id": "memory_start",
+      "trace_id": "8da56a88b272d10e7a4a898c0f31bca3",
+      "observations": 4,
+      "verified": true
+    },
+    {
+      "case_id": "memory_followup",
+      "trace_id": "cadf3f4033f9c86ad7cb5099c36965a8",
+      "observations": 4,
+      "verified": true
+    },
+    {
+      "case_id": "greeting",
+      "trace_id": "61722891fd84247f533ac00c01655867",
+      "observations": 2,
+      "verified": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "theory",
+      "query": "Объясни списки в Python и покажи короткий пример.",
+      "expected": {
+        "get_topic_info": {
+          "topic": "lists"
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "**Списки в Python**\n\nСписок — это изменяемая упорядоченная коллекция элементов. Индексы элементов начинаются с 0. С помощью метода `append` можно добавить элемент в конец списка, функция `len` возвращает длину списка, а срезы позволяют создавать новые списки.\n\n**Пример:**\n```\nnumbers = [2, 4]\nnumbers.append(6)\nprint(numbers[0])  # 2\n```",
+      "tool_calls": [
+        {
+          "name": "get_topic_info",
+          "arguments": {
+            "topic": "lists"
+          },
+          "result": {
+            "topic": "lists",
+            "title": "Списки",
+            "summary": "Список — изменяемая упорядоченная коллекция. Индексы начинаются с 0. append добавляет элемент в конец, len возвращает длину, срез создаёт новый список.",
+            "example": "numbers = [2, 4]\nnumbers.append(6)\nprint(numbers[0])  # 2"
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 1187,
+        "output": 108,
+        "total": 1295
+      },
+      "model_calls": 2,
+      "request_id": "39cec55df80a4aba8a9fe435899081dd",
+      "session_id": "exam-f73179db6e10-theory",
+      "trace_id": "fd1606438d8e43155d650510d93e7b9d",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/fd1606438d8e43155d650510d93e7b9d",
+      "history_messages": 0,
+      "seconds": 1.154
+    },
+    {
+      "case_id": "exercise",
+      "query": "Дай практическое упражнение на словари Python.",
+      "expected": {
+        "get_exercise": {
+          "topic": "dicts"
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "Упражнение на работу со словарями:\n\n**Задача:** подсчитайте частоту слов в списке `['кот', 'дом', 'кот', 'мир', 'дом', 'кот']`. Результат сохраните в словарь.\n\n**Ожидаемый результат:** `{'кот': 3, 'дом': 2, 'мир': 1}`",
+      "tool_calls": [
+        {
+          "name": "get_exercise",
+          "arguments": {
+            "topic": "dicts"
+          },
+          "result": {
+            "topic": "dicts",
+            "title": "Словари",
+            "task": "Подсчитайте частоту слов в списке ['кот', 'дом', 'кот', 'мир', 'дом', 'кот']. Результат сохраните в словарь.",
+            "expected_result": "{'кот': 3, 'дом': 2, 'мир': 1}"
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 1169,
+        "output": 85,
+        "total": 1254
+      },
+      "model_calls": 2,
+      "request_id": "f56b116e68d84a389de704541f8442a8",
+      "session_id": "exam-f73179db6e10-exercise",
+      "trace_id": "3b60718a25aa2f98ad58cc8778343cea",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/3b60718a25aa2f98ad58cc8778343cea",
+      "history_messages": 0,
+      "seconds": 0.782
+    },
+    {
+      "case_id": "plan",
+      "query": "Составь план изучения функций Python. У меня 25 минут в день.",
+      "expected": {
+        "make_study_plan": {
+          "topic": "functions",
+          "minutes_per_day": 25
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "План изучения темы «Функции» в Python при 25 минутах в день:\n\n**Всего потребуется: 4 дня (100 минут)**\n\n**День 1:**\n- Объявление и вызов функций — 20 минут\n- Параметры — 5 минут\n\n**День 2:**\n- Параметры — 15 минут\n- Возвращаемое значение — 10 минут\n\n**День 3:**\n- Возвращаемое значение — 10 минут\n- Написание и проверка функций — 15 минут\n\n**День 4:**\n- Написание и проверка функций — 25 минут",
+      "tool_calls": [
+        {
+          "name": "make_study_plan",
+          "arguments": {
+            "topic": "functions",
+            "minutes_per_day": 25
+          },
+          "result": {
+            "topic": "functions",
+            "title": "Функции",
+            "minutes_per_day": 25,
+            "total_minutes": 100,
+            "total_days": 4,
+            "days": [
+              {
+                "day": 1,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Объявление и вызов",
+                    "minutes": 20
+                  },
+                  {
+                    "title": "Параметры",
+                    "minutes": 5
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Параметры",
+                    "minutes": 15
+                  },
+                  {
+                    "title": "Возвращаемое значение",
+                    "minutes": 10
+                  }
+                ]
+              },
+              {
+                "day": 3,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Возвращаемое значение",
+                    "minutes": 10
+                  },
+                  {
+                    "title": "Написание и проверка функций",
+                    "minutes": 15
+                  }
+                ]
+              },
+              {
+                "day": 4,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Написание и проверка функций",
+                    "minutes": 25
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 1343,
+        "output": 154,
+        "total": 1497
+      },
+      "model_calls": 2,
+      "request_id": "f5bfb9db38a54ef9b814493370d4c4e6",
+      "session_id": "exam-f73179db6e10-plan",
+      "trace_id": "cfa52b4d35f68cbd084fe5da703a0af1",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/cfa52b4d35f68cbd084fe5da703a0af1",
+      "history_messages": 0,
+      "seconds": 0.935
+    },
+    {
+      "case_id": "two_tools",
+      "query": "Кратко объясни циклы Python и дай упражнение на них.",
+      "expected": {
+        "get_topic_info": {
+          "topic": "loops"
+        },
+        "get_exercise": {
+          "topic": "loops"
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "**Циклы в Python**\n\nЦиклы используются для повторения действий. В Python есть два основных типа циклов:\n- `for` — перебирает элементы коллекции;\n- `while` — повторяет действия, пока условие истинно.\n\nКлючевые слова:\n- `break` — завершает цикл;\n- `continue` — переходит к следующей итерации.\n\n**Пример кода:**\n```\nfor number in range(1, 4):\n    print(number)  # 1, затем 2, затем 3\n```\n\n**Упражнение:**\nС помощью цикла найдите сумму чисел от 1 до 10 включительно. Не используйте функцию `sum`.\n\n**Ожидаемый результат:** 55",
+      "tool_calls": [
+        {
+          "name": "get_topic_info",
+          "arguments": {
+            "topic": "loops"
+          },
+          "result": {
+            "topic": "loops",
+            "title": "Циклы",
+            "summary": "for перебирает элементы коллекции, while повторяет действия, пока условие истинно. break завершает цикл, continue переходит к следующей итерации.",
+            "example": "for number in range(1, 4):\n    print(number)  # 1, затем 2, затем 3"
+          },
+          "status": "ok"
+        },
+        {
+          "name": "get_exercise",
+          "arguments": {
+            "topic": "loops"
+          },
+          "result": {
+            "topic": "loops",
+            "title": "Циклы",
+            "task": "С помощью цикла найдите сумму чисел от 1 до 10 включительно. Не используйте sum.",
+            "expected_result": "55"
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 1252,
+        "output": 179,
+        "total": 1431
+      },
+      "model_calls": 2,
+      "request_id": "767785d452a04f338b409ddd32b65a6e",
+      "session_id": "exam-f73179db6e10-two_tools",
+      "trace_id": "56bc3ad5299c9cf9853acc67436a4753",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/56bc3ad5299c9cf9853acc67436a4753",
+      "history_messages": 0,
+      "seconds": 1.022
+    },
+    {
+      "case_id": "memory_start",
+      "query": "Составь план изучения списков Python по 25 минут в день.",
+      "expected": {
+        "make_study_plan": {
+          "topic": "lists",
+          "minutes_per_day": 25
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "План изучения списков в Python по 25 минут в день:\n\n**Всего потребуется: 4 дня (90 минут)**\n\n**День 1:**\n- Индексы и срезы — 20 минут\n- Добавление и удаление — 5 минут\n\n**День 2:**\n- Добавление и удаление — 15 минут\n- Перебор и фильтрация — 10 минут\n\n**День 3:**\n- Перебор и фильтрация — 20 минут\n- Самостоятельная практика — 5 минут\n\n**День 4:**\n- Самостоятельная практика — 15 минут",
+      "tool_calls": [
+        {
+          "name": "make_study_plan",
+          "arguments": {
+            "topic": "lists",
+            "minutes_per_day": 25
+          },
+          "result": {
+            "topic": "lists",
+            "title": "Списки",
+            "minutes_per_day": 25,
+            "total_minutes": 90,
+            "total_days": 4,
+            "days": [
+              {
+                "day": 1,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Индексы и срезы",
+                    "minutes": 20
+                  },
+                  {
+                    "title": "Добавление и удаление",
+                    "minutes": 5
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Добавление и удаление",
+                    "minutes": 15
+                  },
+                  {
+                    "title": "Перебор и фильтрация",
+                    "minutes": 10
+                  }
+                ]
+              },
+              {
+                "day": 3,
+                "minutes": 25,
+                "activities": [
+                  {
+                    "title": "Перебор и фильтрация",
+                    "minutes": 20
+                  },
+                  {
+                    "title": "Самостоятельная практика",
+                    "minutes": 5
+                  }
+                ]
+              },
+              {
+                "day": 4,
+                "minutes": 15,
+                "activities": [
+                  {
+                    "title": "Самостоятельная практика",
+                    "minutes": 15
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 1345,
+        "output": 155,
+        "total": 1500
+      },
+      "model_calls": 2,
+      "request_id": "3cf9ea91d90c4427b2359a30ebacb282",
+      "session_id": "exam-f73179db6e10-memory",
+      "trace_id": "8da56a88b272d10e7a4a898c0f31bca3",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/8da56a88b272d10e7a4a898c0f31bca3",
+      "history_messages": 0,
+      "seconds": 0.859
+    },
+    {
+      "case_id": "memory_followup",
+      "query": "Пересчитай этот план: теперь у меня по 40 минут в день.",
+      "expected": {
+        "make_study_plan": {
+          "topic": "lists",
+          "minutes_per_day": 40
+        }
+      },
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "План изучения списков в Python по 40 минут в день:\n\n**Всего потребуется: 3 дня (90 минут)**\n\n**День 1:**\n- Индексы и срезы — 20 минут\n- Добавление и удаление — 20 минут\n\n**День 2:**\n- Перебор и фильтрация — 30 минут\n- Самостоятельная практика — 10 минут\n\n**День 3:**\n- Самостоятельная практика — 10 минут",
+      "tool_calls": [
+        {
+          "name": "make_study_plan",
+          "arguments": {
+            "topic": "lists",
+            "minutes_per_day": 40
+          },
+          "result": {
+            "topic": "lists",
+            "title": "Списки",
+            "minutes_per_day": 40,
+            "total_minutes": 90,
+            "total_days": 3,
+            "days": [
+              {
+                "day": 1,
+                "minutes": 40,
+                "activities": [
+                  {
+                    "title": "Индексы и срезы",
+                    "minutes": 20
+                  },
+                  {
+                    "title": "Добавление и удаление",
+                    "minutes": 20
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "minutes": 40,
+                "activities": [
+                  {
+                    "title": "Перебор и фильтрация",
+                    "minutes": 30
+                  },
+                  {
+                    "title": "Самостоятельная практика",
+                    "minutes": 10
+                  }
+                ]
+              },
+              {
+                "day": 3,
+                "minutes": 10,
+                "activities": [
+                  {
+                    "title": "Самостоятельная практика",
+                    "minutes": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input": 2130,
+        "output": 128,
+        "total": 2258
+      },
+      "model_calls": 2,
+      "request_id": "80db6735c5b14a7a83818b7548536545",
+      "session_id": "exam-f73179db6e10-memory",
+      "trace_id": "cadf3f4033f9c86ad7cb5099c36965a8",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/cadf3f4033f9c86ad7cb5099c36965a8",
+      "history_messages": 4,
+      "seconds": 0.934
+    },
+    {
+      "case_id": "greeting",
+      "query": "Привет!",
+      "expected": {},
+      "routing_correct": true,
+      "memory_check": true,
+      "answer": "Здравствуйте! Чем могу помочь?",
+      "tool_calls": [],
+      "usage": {
+        "input": 530,
+        "output": 7,
+        "total": 537
+      },
+      "model_calls": 1,
+      "request_id": "8efdc736efd8487892997f9e6d6caa25",
+      "session_id": "exam-f73179db6e10-greeting",
+      "trace_id": "61722891fd84247f533ac00c01655867",
+      "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/61722891fd84247f533ac00c01655867",
+      "history_messages": 0,
+      "seconds": 0.157
+    }
+  ],
+  "review": {
+    "review_id": "review-27708cf7f59d",
+    "existing_traces_rechecked": 7,
+    "existing_observations_rechecked": 27,
+    "cases": [
+      {
+        "case_id": "all_topics",
+        "query": "Кратко объясни все четыре темы: списки, словари, циклы и функции Python. По одному предложению на тему.",
+        "passed": true,
+        "answer": "- Списки — это изменяемые упорядоченные коллекции, где индексы начинаются с 0, можно добавлять элементы и получать их длину.\n- Словари хранят пары ключ–значение, где ключи уникальны и хешируемы, можно получать значения и перебирать пары.\n- Циклы (for и while) позволяют перебирать элементы или повторять действия, можно прерывать цикл или переходить к следующей итерации.\n- Функции объединяют повторяемые действия, принимают параметры и могут возвращать результат.",
+        "tool_calls": [
+          {
+            "name": "get_topic_info",
+            "arguments": {
+              "topic": "lists"
+            },
+            "result": {
+              "topic": "lists",
+              "title": "Списки",
+              "summary": "Список — изменяемая упорядоченная коллекция. Индексы начинаются с 0. append добавляет элемент в конец, len возвращает длину, срез создаёт новый список.",
+              "example": "numbers = [2, 4]\nnumbers.append(6)\nprint(numbers[0])  # 2"
+            },
+            "status": "ok"
+          },
+          {
+            "name": "get_topic_info",
+            "arguments": {
+              "topic": "dicts"
+            },
+            "result": {
+              "topic": "dicts",
+              "title": "Словари",
+              "summary": "Словарь хранит пары ключ–значение. Ключи уникальны и должны быть хешируемыми. get позволяет получить значение с запасным вариантом, items — перебрать пары.",
+              "example": "scores = {'Анна': 5}\nprint(scores.get('Анна', 0))  # 5"
+            },
+            "status": "ok"
+          },
+          {
+            "name": "get_topic_info",
+            "arguments": {
+              "topic": "loops"
+            },
+            "result": {
+              "topic": "loops",
+              "title": "Циклы",
+              "summary": "for перебирает элементы коллекции, while повторяет действия, пока условие истинно. break завершает цикл, continue переходит к следующей итерации.",
+              "example": "for number in range(1, 4):\n    print(number)  # 1, затем 2, затем 3"
+            },
+            "status": "ok"
+          },
+          {
+            "name": "get_topic_info",
+            "arguments": {
+              "topic": "functions"
+            },
+            "result": {
+              "topic": "functions",
+              "title": "Функции",
+              "summary": "Функция объединяет повторяемые действия. def объявляет функцию, параметры принимают входные данные, return возвращает результат. print только выводит текст.",
+              "example": "def double(number):\n    return number * 2\n\nprint(double(4))  # 8"
+            },
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input": 1512,
+          "output": 155,
+          "total": 1667
+        },
+        "model_calls": 2,
+        "request_id": "ee37ad9ccdbc4724bac226b3921b174b",
+        "session_id": "review-27708cf7f59d-all_topics",
+        "trace_id": "e80107f85e374e61abfa7d3b31f29364",
+        "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/e80107f85e374e61abfa7d3b31f29364",
+        "history_messages": 0,
+        "seconds": 1.663
+      },
+      {
+        "case_id": "missing_details",
+        "query": "Составь учебный план.",
+        "passed": true,
+        "answer": "Пожалуйста, укажите тему (списки, словари, циклы, функции) и сколько минут в день вы готовы уделять учёбе (от 10 до 120 минут).",
+        "tool_calls": [],
+        "usage": {
+          "input": 533,
+          "output": 38,
+          "total": 571
+        },
+        "model_calls": 1,
+        "request_id": "0c0ffadf7a264c8ab1fcd7c5e9949add",
+        "session_id": "review-27708cf7f59d-missing_details",
+        "trace_id": "ee3db7cea86362b87fa9d208519e3679",
+        "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/ee3db7cea86362b87fa9d208519e3679",
+        "history_messages": 0,
+        "seconds": 0.372
+      },
+      {
+        "case_id": "invalid_minutes",
+        "query": "Составь план изучения циклов Python по 0 минут в день.",
+        "passed": true,
+        "answer": "Время для изучения должно быть от 10 до 120 минут в день. Пожалуйста, укажите другое количество минут.",
+        "tool_calls": [],
+        "usage": {
+          "input": 541,
+          "output": 26,
+          "total": 567
+        },
+        "model_calls": 1,
+        "request_id": "d24b6fbd33324982a27e0fc38df35f9e",
+        "session_id": "review-27708cf7f59d-invalid_minutes",
+        "trace_id": "ca8dbaf9464f5e5b411dbed5d2d2551e",
+        "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/ca8dbaf9464f5e5b411dbed5d2d2551e",
+        "history_messages": 0,
+        "seconds": 0.281
+      },
+      {
+        "case_id": "isolated_session",
+        "query": "Пересчитай этот план: теперь у меня по 40 минут в день.",
+        "passed": true,
+        "answer": "Пожалуйста, укажите тему, для которой нужно пересчитать план.",
+        "tool_calls": [],
+        "usage": {
+          "input": 544,
+          "output": 13,
+          "total": 557
+        },
+        "model_calls": 1,
+        "request_id": "295bf85cf97046c8a60d05ad40f488cc",
+        "session_id": "review-27708cf7f59d-isolated_session",
+        "trace_id": "6df26abf1f2c74a7b8c38d9f653abc83",
+        "trace_url": "https://cloud.langfuse.com/project/cmxg3jj4z01pqad0k4r3q6x4l/traces/6df26abf1f2c74a7b8c38d9f653abc83",
+        "history_messages": 0,
+        "seconds": 0.18
+      }
+    ],
+    "traces_verified": [
+      {
+        "case_id": "all_topics",
+        "trace_id": "e80107f85e374e61abfa7d3b31f29364",
+        "observations": 7,
+        "verified": true
+      },
+      {
+        "case_id": "missing_details",
+        "trace_id": "ee3db7cea86362b87fa9d208519e3679",
+        "observations": 2,
+        "verified": true
+      },
+      {
+        "case_id": "invalid_minutes",
+        "trace_id": "ca8dbaf9464f5e5b411dbed5d2d2551e",
+        "observations": 2,
+        "verified": true
+      },
+      {
+        "case_id": "isolated_session",
+        "trace_id": "6df26abf1f2c74a7b8c38d9f653abc83",
+        "observations": 2,
+        "verified": true
+      }
+    ],
+    "all_checks_passed": true
+  }
+}
